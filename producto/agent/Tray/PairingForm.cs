@@ -23,6 +23,8 @@ public class PairingForm : Form
     private readonly ModernButton _regenBtn;
     private readonly ModernButton _folderBtn;
     private readonly ModernButton _updateBannerBtn;
+    private readonly ModernButton _remoteBtn;
+    private bool _useTailscale;
     private readonly Action? _onOpenUpdate;
     private Bitmap? _qrBitmap;
     private string _currentIpPort = "";
@@ -167,7 +169,21 @@ public class PairingForm : Form
         };
         _updateBannerBtn.Click += (_, _) => _onOpenUpdate?.Invoke();
 
-        Controls.AddRange([_copyBtn, _regenBtn, _folderBtn, _updateBannerBtn]);
+        _remoteBtn = new ModernButton
+        {
+            Text = "Remoto",
+            IsPrimary = false,
+            Bounds = UiScale.R(rightX + rightW - 14 - 92, 104 + 10, 92, 28),
+            Font = UiScale.Font("Segoe UI Semibold", 8.2f, FontStyle.Bold),
+            Visible = false
+        };
+        _remoteBtn.Click += (_, _) =>
+        {
+            _useTailscale = !_useTailscale;
+            RefreshDisplay();
+        };
+
+        Controls.AddRange([_copyBtn, _regenBtn, _folderBtn, _updateBannerBtn, _remoteBtn]);
         RefreshDisplay();
     }
 
@@ -202,7 +218,13 @@ public class PairingForm : Form
 
     public void RefreshDisplay()
     {
-        var ip = AgentConfigService.GetPrimaryLanIp();
+        var tailscaleIp = AgentConfigService.GetTailscaleIp();
+        if (tailscaleIp == null) _useTailscale = false;
+        _remoteBtn.Visible = tailscaleIp != null;
+        _remoteBtn.Text = _useTailscale ? "Wi-Fi" : "Remoto";
+        _remoteBtn.Invalidate();
+
+        var ip = _useTailscale ? tailscaleIp! : AgentConfigService.GetPrimaryLanIp();
         var port = _config.GetPort();
         var token = _config.GetToken();
         var host = Uri.EscapeDataString(Environment.MachineName);
@@ -377,7 +399,9 @@ public class PairingForm : Form
         }
 
         // Columna derecha: tarjetas de conexión
-        DrawInfoCard(g, new Rectangle(rightX, 104, rightW, 84), "DIRECCIÓN IP / PUERTO (WI-FI)", _currentIpPort, TextPrimary, 14f);
+        DrawInfoCard(g, new Rectangle(rightX, 104, rightW, 84),
+            _useTailscale ? "IP REMOTA (TAILSCALE)" : "DIRECCIÓN IP / PUERTO (WI-FI)",
+            _currentIpPort, _useTailscale ? AccentSky : TextPrimary, 14f);
         DrawInfoCard(g, new Rectangle(rightX, 104 + 84 + Gap, rightW, 84), "TOKEN DE VINCULACIÓN", _spacedToken, AccentSky, 17f);
     }
 

@@ -444,6 +444,31 @@ public class AgentConfigService
         return bestIp ?? "127.0.0.1";
     }
 
+    // 100.64.0.0/10 (CGNAT), the range Tailscale assigns to every device in a tailnet
+    public static bool IsTailscaleIpv4(IPAddress address)
+    {
+        if (address.AddressFamily != AddressFamily.InterNetwork) return false;
+        var b = address.GetAddressBytes();
+        return b[0] == 100 && b[1] >= 64 && b[1] <= 127;
+    }
+
+    public static string? GetTailscaleIp()
+    {
+        try
+        {
+            return NetworkInterface.GetAllNetworkInterfaces()
+                .Where(n => n.OperationalStatus == OperationalStatus.Up)
+                .SelectMany(n => n.GetIPProperties().UnicastAddresses)
+                .Select(u => u.Address)
+                .FirstOrDefault(IsTailscaleIpv4)?
+                .ToString();
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
     public static string GetPrimaryLanIp()
     {
         try

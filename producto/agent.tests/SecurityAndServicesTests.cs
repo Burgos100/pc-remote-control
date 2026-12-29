@@ -212,6 +212,18 @@ public sealed class SecurityAndServicesTests : IDisposable
         Assert.Equal(StatusCodes.Status429TooManyRequests, mappedIpv6Ctx.Response.StatusCode);
     }
 
+    [Theory]
+    [InlineData("100.64.0.1", true)]
+    [InlineData("100.101.102.103", true)]
+    [InlineData("100.127.255.254", true)]
+    [InlineData("100.63.255.255", false)]
+    [InlineData("100.128.0.1", false)]
+    [InlineData("192.168.1.25", false)]
+    public void AgentConfigService_DetectsTailscaleCgnatRange(string ip, bool expected)
+    {
+        Assert.Equal(expected, AgentConfigService.IsTailscaleIpv4(IPAddress.Parse(ip)));
+    }
+
     [Fact]
     public void InstalledAppsService_BlocksUncSmbPaths_PreventingNetNtlmLeak()
     {

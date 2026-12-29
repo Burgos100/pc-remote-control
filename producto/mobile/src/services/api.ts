@@ -182,7 +182,7 @@ async function requestApi<T = ApiResponse>(
       if (/private LAN|Host LAN/i.test(rawErr)) {
         return {
           success: false,
-          message: `La dirección ${cleanIp} no es una IP de red Wi-Fi local (usa 192.168.x.x, 10.x.x.x o 172.16-31.x.x).`,
+          message: `La dirección ${cleanIp} no es una IP de red local ni de Tailscale (usa 192.168.x.x, 10.x.x.x, 172.16-31.x.x o 100.x.x.x).`,
         } as T & ApiResponse;
       }
       return {
@@ -265,7 +265,7 @@ export async function verifyConnection(
     if (!pinned && Capacitor.isNativePlatform()) {
       return {
         success: false,
-        message: `La IP ${cleanIp} del código QR no pertenece a una red Wi-Fi local válida (desactiva VPNs como Radmin/Tailscale en el PC).`,
+        message: `La IP ${cleanIp} del código QR no pertenece a una red local válida ni a Tailscale (desactiva VPNs como Radmin en el PC).`,
       };
     }
   } else if (Capacitor.isNativePlatform()) {

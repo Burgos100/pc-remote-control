@@ -153,7 +153,7 @@ internal static class Program
         {
             onProgress?.Invoke(72, "Configurando regla en Firewall de Windows (red local)...");
             RunNetsh($"advfirewall firewall delete rule name=\"{FirewallRuleName}\"");
-            RunNetsh($"advfirewall firewall add rule name=\"{FirewallRuleName}\" dir=in action=allow protocol=TCP localport=5050 remoteip=localsubnet profile=private,public");
+            RunNetsh($"advfirewall firewall add rule name=\"{FirewallRuleName}\" dir=in action=allow protocol=TCP localport=5050 remoteip=localsubnet,100.64.0.0/10 profile=private,public");
         }
 
         onProgress?.Invoke(88, "Configurando accesos directos e inicio...");
