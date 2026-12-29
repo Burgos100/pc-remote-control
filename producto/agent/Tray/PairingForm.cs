@@ -185,6 +185,8 @@ public class PairingForm : Form
 
         Controls.AddRange([_copyBtn, _regenBtn, _folderBtn, _updateBannerBtn, _remoteBtn]);
         RefreshDisplay();
+        // Tailscale may connect after the window opened: re-check on every focus
+        Activated += (_, _) => RefreshDisplay();
     }
 
     public void SetAvailableUpdate(UpdateInfo? info)
