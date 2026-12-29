@@ -25,8 +25,6 @@ allprojects {
     
     // Force Java 21 for all JavaCompile tasks
     tasks.withType(JavaCompile).configureEach {
-        options.fork = true
-        options.forkOptions.executable = "C:/Users/Acer/jdk-21.0.5_11/jdk-21.0.5+11/bin/javac.exe"
         options.compilerArgs << "-source" << "21" << "-target" << "21"
     }
 }
