@@ -1,7 +1,7 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
 export const APP_VERSION = '1.9.6';
-const REPO_OWNER = 'markhistorik12-star';
+const REPO_OWNER = 'Burgos100';
 const REPO_NAME = 'pc-remote-control';
 const CANONICAL_RELEASES_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases/latest`;
 const LATEST_RELEASE_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases/latest`;
@@ -61,7 +61,7 @@ export function isAllowedGitHubAssetUrl(rawUrl: string | null | undefined): bool
     if (host === 'github.com') {
       return parsed.pathname
         .toLowerCase()
-        .startsWith(`/${REPO_OWNER}/${REPO_NAME}/releases/download/`);
+        .startsWith(`/${REPO_OWNER}/${REPO_NAME}/releases/download/`.toLowerCase());
     }
     return (
       host === 'objects.githubusercontent.com' ||
@@ -79,7 +79,7 @@ export function isAllowedGitHubReleasePageUrl(rawUrl: string | null | undefined)
     if (parsed.protocol !== 'https:') return false;
     return (
       parsed.hostname.toLowerCase() === 'github.com' &&
-      parsed.pathname.toLowerCase().startsWith(`/${REPO_OWNER}/${REPO_NAME}/releases`)
+      parsed.pathname.toLowerCase().startsWith(`/${REPO_OWNER}/${REPO_NAME}/releases`.toLowerCase())
     );
   } catch {
     return false;

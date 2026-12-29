@@ -19,7 +19,7 @@ describe('Mobile Auto-Updater Service', () => {
   it('strictly validates official GitHub HTTPS release URLs', () => {
     expect(
       isAllowedGitHubAssetUrl(
-        'https://github.com/markhistorik12-star/pc-remote-control/releases/download/v1.8.0/PCRemote-Product.apk'
+        'https://github.com/Burgos100/pc-remote-control/releases/download/v1.8.0/PCRemote-Product.apk'
       )
     ).toBe(true);
     expect(
@@ -29,13 +29,13 @@ describe('Mobile Auto-Updater Service', () => {
       isAllowedGitHubAssetUrl('https://raw.githubusercontent.com/attacker/repo/main/evil.apk')
     ).toBe(false);
     expect(
-      isAllowedGitHubAssetUrl('https://github.com/markhistorik12-star/pc-remote-control/blob/main/a.apk')
+      isAllowedGitHubAssetUrl('https://github.com/Burgos100/pc-remote-control/blob/main/a.apk')
     ).toBe(false);
-    expect(isAllowedGitHubAssetUrl('http://github.com/markhistorik12-star/pc-remote-control/a.apk')).toBe(false);
+    expect(isAllowedGitHubAssetUrl('http://github.com/Burgos100/pc-remote-control/a.apk')).toBe(false);
     expect(isAllowedGitHubAssetUrl('https://evil.com/PCRemote-Product.apk')).toBe(false);
 
     expect(sanitizeGitHubReleasePageUrl('javascript:alert(1)')).toBe(
-      'https://github.com/markhistorik12-star/pc-remote-control/releases/latest'
+      'https://github.com/Burgos100/pc-remote-control/releases/latest'
     );
   });
 
@@ -82,7 +82,7 @@ describe('Mobile Auto-Updater Service', () => {
     expect(parseSha256Manifest(manifest, 'missing.apk')).toBeNull();
 
     const res = await downloadAndInstallApk(
-      'https://github.com/markhistorik12-star/pc-remote-control/releases/download/v1.9.0/PCRemote-Product.apk',
+      'https://github.com/Burgos100/pc-remote-control/releases/download/v1.9.0/PCRemote-Product.apk',
       null
     );
     expect(res.success).toBe(false);

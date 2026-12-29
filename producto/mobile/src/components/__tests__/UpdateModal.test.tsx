@@ -19,8 +19,8 @@ describe('UpdateBanner & UpdateModal', () => {
       { kind: 'bullet', text: 'Parche de estabilidad en Escritorio en Vivo' },
     ],
     apkDownloadUrl:
-      'https://github.com/markhistorik12-star/pc-remote-control/releases/download/v1.8.0/PCRemote-Product.apk',
-    htmlUrl: 'https://github.com/markhistorik12-star/pc-remote-control/releases/tag/v1.8.0',
+      'https://github.com/Burgos100/pc-remote-control/releases/download/v1.8.0/PCRemote-Product.apk',
+    htmlUrl: 'https://github.com/Burgos100/pc-remote-control/releases/tag/v1.8.0',
   };
 
   it('renders UpdateBanner with preview and opens details modal on click', () => {

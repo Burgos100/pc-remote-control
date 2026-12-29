@@ -34,7 +34,7 @@ public class AppUpdaterPlugin extends Plugin {
             if (!"https".equalsIgnoreCase(parsed.getProtocol())) return false;
             String host = parsed.getHost().toLowerCase();
             if ("github.com".equals(host)) {
-                return parsed.getPath().toLowerCase().startsWith("/markhistorik12-star/pc-remote-control/releases/download/");
+                return parsed.getPath().toLowerCase().startsWith("/burgos100/pc-remote-control/releases/download/");
             }
             return host.equals("objects.githubusercontent.com")
                 || host.equals("release-assets.githubusercontent.com");

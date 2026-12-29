@@ -18,13 +18,13 @@ public sealed class UpdateServiceTests
     }
 
     [Theory]
-    [InlineData("https://github.com/markhistorik12-star/pc-remote-control/releases/download/v1.8.0/PCRemote-Setup.exe", true)]
+    [InlineData("https://github.com/Burgos100/pc-remote-control/releases/download/v1.8.0/PCRemote-Setup.exe", true)]
     [InlineData("https://objects.githubusercontent.com/github-production-release-asset/12345", true)]
     [InlineData("https://release-assets.githubusercontent.com/github-production-release-asset/12345", true)]
     [InlineData("https://raw.githubusercontent.com/attacker/repo/main/evil.exe", false)]
     [InlineData("https://gist.githubusercontent.com/attacker/123/raw/evil.exe", false)]
-    [InlineData("https://github.com/markhistorik12-star/pc-remote-control/blob/main/evil.exe", false)]
-    [InlineData("http://github.com/markhistorik12-star/pc-remote-control/releases/download/v1.8.0/PCRemote-Setup.exe", false)]
+    [InlineData("https://github.com/Burgos100/pc-remote-control/blob/main/evil.exe", false)]
+    [InlineData("http://github.com/Burgos100/pc-remote-control/releases/download/v1.8.0/PCRemote-Setup.exe", false)]
     [InlineData("https://evil.example.com/PCRemote-Setup.exe", false)]
     [InlineData("https://github.com/other-user/other-repo/releases/download/v1.0.0/a.exe", false)]
     public void IsAllowedDownloadUrl_EnforcesOfficialHttpsGitHubOrigins(string url, bool expected)
@@ -36,10 +36,10 @@ public sealed class UpdateServiceTests
     public void SanitizeReleasePageUrl_BlocksDangerousSchemesAndExternalHosts()
     {
         Assert.Equal(
-            "https://github.com/markhistorik12-star/pc-remote-control/releases/tag/v1.8.0",
-            UpdateService.SanitizeReleasePageUrl("https://github.com/markhistorik12-star/pc-remote-control/releases/tag/v1.8.0"));
+            "https://github.com/Burgos100/pc-remote-control/releases/tag/v1.8.0",
+            UpdateService.SanitizeReleasePageUrl("https://github.com/Burgos100/pc-remote-control/releases/tag/v1.8.0"));
 
-        var fallback = "https://github.com/markhistorik12-star/pc-remote-control/releases/latest";
+        var fallback = "https://github.com/Burgos100/pc-remote-control/releases/latest";
         Assert.Equal(fallback, UpdateService.SanitizeReleasePageUrl(@"file://\\attacker\share\payload.exe"));
         Assert.Equal(fallback, UpdateService.SanitizeReleasePageUrl("ms-msdt:/id PCWDiagnostic"));
         Assert.Equal(fallback, UpdateService.SanitizeReleasePageUrl("https://evil.com/releases"));
@@ -125,8 +125,8 @@ public sealed class UpdateServiceTests
             LatestVersion: "1.9.0",
             Title: "v1.9.0",
             ReleaseNotes: "• Test",
-            InstallerDownloadUrl: "https://github.com/markhistorik12-star/pc-remote-control/releases/download/v1.9.0/PCRemote-Setup.exe",
-            HtmlUrl: "https://github.com/markhistorik12-star/pc-remote-control/releases/tag/v1.9.0",
+            InstallerDownloadUrl: "https://github.com/Burgos100/pc-remote-control/releases/download/v1.9.0/PCRemote-Setup.exe",
+            HtmlUrl: "https://github.com/Burgos100/pc-remote-control/releases/tag/v1.9.0",
             ExpectedSha256: null);
 
         var (ok, msg) = await UpdateService.DownloadAndLaunchInstallerAsync(infoWithoutHash, null);
@@ -143,8 +143,8 @@ public sealed class UpdateServiceTests
             LatestVersion: "1.9.0",
             Title: "PC Remote Hub v1.9.0 — Actualización de seguridad",
             ReleaseNotes: "• Corrección High-DPI en UpdateDialog\n• Verificación SHA-256",
-            InstallerDownloadUrl: "https://github.com/markhistorik12-star/pc-remote-control/releases/download/v1.9.0/PCRemote-Setup.exe",
-            HtmlUrl: "https://github.com/markhistorik12-star/pc-remote-control/releases/tag/v1.9.0",
+            InstallerDownloadUrl: "https://github.com/Burgos100/pc-remote-control/releases/download/v1.9.0/PCRemote-Setup.exe",
+            HtmlUrl: "https://github.com/Burgos100/pc-remote-control/releases/tag/v1.9.0",
             ExpectedSha256: new string('a', 64));
 
         using var icon = PCRemote.Agent.Tray.AppIconFactory.CreateTrayIcon();
