@@ -1,6 +1,6 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
-export const APP_VERSION = '1.9.6';
+export const APP_VERSION = '1.10.0';
 const REPO_OWNER = 'Burgos100';
 const REPO_NAME = 'pc-remote-control';
 const CANONICAL_RELEASES_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases/latest`;
